@@ -1,0 +1,7 @@
+def hasil(a,b):
+    a = a * b
+    b = a
+    print(a*b)
+
+hasil(3,4)
+hasil(2,5)
