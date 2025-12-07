@@ -26,7 +26,7 @@ class Beranda extends Component
         'prodi' => 'required|string|max:255',
         'tahun' => 'required|string|max:4',
         'tanggal' => 'required',
-        'sertifikat' => 'nullable|image|mimes:jpg,jpeg,png|max:1024',
+        'sertifikat' => 'nullable',
         'dok_sertifikat' => 'nullable|mimes:pdf,png,jpg,jpeg|max:1024',
         'penyerahan_hadiah' => 'nullable|image|mimes:jpg,jpeg,png|max:1024',
         'dokumentasi_kegiatan' => 'nullable|image|mimes:jpg,jpeg,png|max:1024',
