@@ -139,6 +139,43 @@ class LihatPrestasi extends Component
         $this->detailPrestasi = null;
     }
 
+    public function deletePrestasi($id)
+    {
+        if (!Auth::check()) {
+            $this->dispatch('error', message: 'Anda harus login terlebih dahulu');
+            return;
+        }
+
+        $prestasi = Prestasi::find($id);
+        if (!$prestasi) {
+            $this->dispatch('error', message: 'Prestasi tidak ditemukan');
+            return;
+        }
+
+        // Simpan judul sebelum delete untuk notifikasi
+        $judulPrestasi = $prestasi->judul_prestasi;
+
+        // Delete associated files
+        if ($prestasi->sertifikat) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($prestasi->sertifikat);
+        }
+        if ($prestasi->dok_sertifikat) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($prestasi->dok_sertifikat);
+        }
+        if ($prestasi->penyerahan_hadiah) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($prestasi->penyerahan_hadiah);
+        }
+        if ($prestasi->dokumentasi_kegiatan) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($prestasi->dokumentasi_kegiatan);
+        }
+
+        // Delete prestasi
+        $prestasi->delete();
+
+        $this->dispatch('success', message: "Prestasi '{$judulPrestasi}' berhasil dihapus");
+        $this->closeDetail();
+    }
+
     public function openEditModal($id)
     {
         if (!Auth::check()) {

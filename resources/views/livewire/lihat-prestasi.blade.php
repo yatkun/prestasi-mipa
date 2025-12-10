@@ -88,6 +88,9 @@
                                                     class="text-indigo-600 hover:underline text-sm">Detail</button>
                                                 <button wire:click="openEditModal({{ $prestasi->id }})"
                                                     class="text-blue-600 hover:underline text-sm">Edit</button>
+                                                <button wire:click="deletePrestasi({{ $prestasi->id }})" 
+                                                    onclick="return confirm('Yakin ingin menghapus prestasi ini?')"
+                                                    class="text-red-600 hover:underline text-sm">Hapus</button>
                                             </div>
                                         </td>
 
